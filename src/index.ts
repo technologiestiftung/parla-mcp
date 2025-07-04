@@ -1,0 +1,12 @@
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { createServer } from "./server.js";
+
+// Start receiving messages on stdin and sending messages on stdout
+const transport = new StdioServerTransport();
+
+const main = async () => {
+  const server = createServer();
+  await server.connect(transport);
+};
+
+main().catch(console.error);
