@@ -36,7 +36,7 @@ export const handler = createMcpHandler(
     }
   },
   {
-    basePath: "/mcp",
+    basePath: "/",
     verboseLogs: process.env.NODE_ENV !== 'production'
   }
 ); 

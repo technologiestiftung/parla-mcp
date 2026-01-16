@@ -17,7 +17,7 @@ app.get('/', (c) => {
 
 // The mcp-handler automatically handles both GET and POST requests
 // and takes care of all transport and connection logic
-app.all('/mcp', async (c) => {
+app.all('/mcp*', async (c) => {
   const response = await handler(c.req.raw);
   return response;
 });
