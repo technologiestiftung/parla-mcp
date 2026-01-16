@@ -13,14 +13,14 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@technologiestiftung/eslint-config": "^0.4.0",
-    "@technologiestiftung/prettier-config": "^1.0.0",
-    "@types/node": "^24.0.10",
-    "typescript": "^5.8.3"
+    "@technologiestiftung/eslint-config": "0.4.1",
+    "@technologiestiftung/prettier-config": "1.0.0",
+    "@types/node": "25.0.9",
+    "typescript": "5.9.3"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.15.0",
-    "axios": "^1.6.0",
-    "zod": "^3.22.4"
+    "@modelcontextprotocol/sdk": "1.25.2",
+    "axios": "1.13.2",
+    "zod": "4.3.5"
   }
 }
