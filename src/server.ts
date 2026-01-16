@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { createMcpHandler } from 'mcp-handler'
 
 // Import tool registration functions
 import {
@@ -16,22 +16,27 @@ import { registerApiDocsResource } from "./resources/index.js";
 /**
  * Create and configure the MCP server with all tools and resources
  */
-export function createServer(): McpServer {
-  const server = new McpServer({
-    name: "parla-mcp",
-    version: "1.0.0"
-  });
+export const handler = createMcpHandler(
+  (server) => {
+    // Register all tools
+    registerHealthTool(server);
+    registerDocumentCountTool(server);
+    registerFeedbackTools(server);
+    registerVectorSearchTool(server);
+    registerGenerateAnswerTool(server);
+    registerLoadUserRequestTool(server);
 
-  // Register all tools
-  registerHealthTool(server);
-  registerDocumentCountTool(server);
-  registerFeedbackTools(server);
-  registerVectorSearchTool(server);
-  registerGenerateAnswerTool(server);
-  registerLoadUserRequestTool(server);
-
-  // Register all resources
-  registerApiDocsResource(server);
-
-  return server;
-} 
+    // Register all resources
+    registerApiDocsResource(server);
+  },
+  {
+    serverInfo: {
+      name: "parla-mcp",
+      version: "1.0.0"
+    }
+  },
+  {
+    basePath: "/mcp",
+    verboseLogs: process.env.NODE_ENV !== 'production'
+  }
+); 

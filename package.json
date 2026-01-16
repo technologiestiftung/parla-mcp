@@ -20,10 +20,10 @@
   },
   "dependencies": {
     "@hono/node-server": "1.14.3",
-    "fetch-to-node": "2.1.0",
     "@modelcontextprotocol/sdk": "1.25.2",
     "axios": "1.13.2",
     "hono": "4.11.4",
+    "mcp-handler": "1.0.7",
     "zod": "4.3.5"
   }
 }
