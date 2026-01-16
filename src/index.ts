@@ -1,11 +1,13 @@
 import { Hono } from "hono";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { toFetchResponse, toReqRes } from "fetch-to-node";
 import { createServer } from "./server.js";
 
 const app = new Hono();
 
 app.post('/mcp', async (c) => {
+  // Dynamically import fetch-to-node (ESM-only) in CommonJS
+  // This avoids ESM/CommonJS compatibility issues
+  const { toFetchResponse, toReqRes } = await import("fetch-to-node");
   const { req, res } = toReqRes(c.req.raw);
   
   // Create a new server instance per request for stateless handling
