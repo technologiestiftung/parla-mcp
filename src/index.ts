@@ -1,12 +1,41 @@
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { Hono } from "hono";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { toFetchResponse, toReqRes } from "fetch-to-node";
 import { createServer } from "./server.js";
 
-// Start receiving messages on stdin and sending messages on stdout
-const transport = new StdioServerTransport();
+const app = new Hono();
 
-const main = async () => {
+app.post('/mcp', async (c) => {
+  const { req, res } = toReqRes(c.req.raw);
+  
+  // Create a new server instance per request for stateless handling
   const server = createServer();
-  await server.connect(transport);
-};
+  
+  try {
+    const transport = new StreamableHTTPServerTransport({
+      sessionIdGenerator: undefined,
+    });
+    
+    await server.connect(transport);
+    await transport.handleRequest(req, res, await c.req.json());
+    
+    res.on('close', () => {
+      transport.close();
+      server.close();
+    });
+    
+    return toFetchResponse(res);
+  } catch (e) {
+    console.error('MCP request failed:', e);
+    return c.json(
+      {
+        jsonrpc: "2.0",
+        error: { code: -32603, message: "Internal server error" },
+        id: null,
+      },
+      { status: 500 }
+    );
+  }
+});
 
-main().catch(console.error);
+export default app;
