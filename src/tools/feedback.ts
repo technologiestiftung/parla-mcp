@@ -12,9 +12,9 @@ export function registerFeedbackTools(server: McpServer): void {
     {
       title: "Get Feedbacks",
       description: "Retrieve feedback records, optionally filtered by ID. Pass 'id' parameter to filter by specific feedback ID.",
-      inputSchema: {
+      inputSchema: z.object({
         id: z.string().optional().describe("Optional feedback ID to filter by")
-      }
+      }).shape
     },
     async (params: any) => {
       try {
@@ -43,11 +43,11 @@ export function registerFeedbackTools(server: McpServer): void {
     {
       title: "Submit Feedback",
       description: "Create or update user feedback for a specific request and session. Requires feedback_id (number), user_request_id (string), and session_id (string).",
-      inputSchema: {
+      inputSchema: z.object({
         feedback_id: z.number().describe("The feedback identifier"),
         user_request_id: z.string().describe("ID of the user request"),
         session_id: z.string().describe("ID of the user session")
-      }
+      }).shape
     },
     async (params: any) => {
       try {

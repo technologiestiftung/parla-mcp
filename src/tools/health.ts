@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
 import { apiClient } from "../utils/api-client.js";
 import { formatError } from "../utils/error-handling.js";
 
@@ -10,7 +11,7 @@ export function registerHealthTool(server: McpServer): void {
     {
       title: "Health Check",
       description: "Check if the Parla API is running and healthy",
-      inputSchema: {}
+      inputSchema: z.object({}).shape
     },
     async () => {
       try {

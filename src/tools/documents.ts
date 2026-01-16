@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
 import { apiClient } from "../utils/api-client.js";
 import { formatError } from "../utils/error-handling.js";
 
@@ -10,7 +11,7 @@ export function registerDocumentCountTool(server: McpServer): void {
     {
       title: "Get Document Count",
       description: "Get the total number of processed documents in the database",
-      inputSchema: {}
+      inputSchema: z.object({}).shape
     },
     async () => {
       try {

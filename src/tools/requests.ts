@@ -11,9 +11,9 @@ export function registerLoadUserRequestTool(server: McpServer): void {
     {
       title: "Load User Request",
       description: "Retrieve a complete user request including query, answer, and feedback. Requires 'requestId' (string).",
-      inputSchema: {
+      inputSchema: z.object({
         requestId: z.string().describe("The ID of the user request to load")
-      }
+      }).shape
     },
     async (params: any) => {
       try {

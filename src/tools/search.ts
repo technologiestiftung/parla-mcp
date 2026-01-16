@@ -7,11 +7,17 @@ import { formatAxiosError } from "../utils/error-handling.js";
  * Register vector search tool with the MCP server
  */
 export function registerVectorSearchTool(server: McpServer): void {
-  server.registerTool("vector_search",
+  server.registerTool("parla_vector_search",
     {
       title: "Vector Search",
-      description: "Perform semantic search on documents using OpenAI embeddings. Requires 'query' (string). Optional: match_threshold (0-1, default 0.7), num_probes_chunks (default 8), num_probes_summaries (default 8), chunk_limit (default 10), summary_limit (default 5), document_limit (default 3).",
-      inputSchema: {
+      description: `Use this tool to answer questions about Berlin, including current data, statistics, policies, goals, and general information about the city. This tool performs semantic search over Berlin's official documents and data sources. ALWAYS use this tool for questions about Berlin that require current or specific information, such as:
+- Questions about Berlin's goals, strategies, or plans (e.g., CO2 reduction goals, environmental policies)
+- Questions about Berlin's demographics, statistics, or data (e.g. animal populations, traffic data)
+- Questions about Berlin's services, infrastructure, or administration
+- Any question about Berlin that requires up-to-date information
+
+This is the PRIMARY tool for answering general questions about Berlin. Use this BEFORE trying other tools for Berlin-related queries.`,
+      inputSchema: z.object({
         query: z.string().describe("The search query"),
         match_threshold: z.number().min(0).max(1).optional().describe("Match threshold (0-1, default 0.7)"),
         num_probes_chunks: z.number().optional().describe("Number of chunk probes (default 8)"),
@@ -19,7 +25,7 @@ export function registerVectorSearchTool(server: McpServer): void {
         chunk_limit: z.number().optional().describe("Maximum chunks to return (default 10)"),
         summary_limit: z.number().optional().describe("Maximum summaries to return (default 5)"),
         document_limit: z.number().optional().describe("Maximum documents to return (default 3)")
-      }
+      }).shape,
     },
     async (params: any) => {
       try {
