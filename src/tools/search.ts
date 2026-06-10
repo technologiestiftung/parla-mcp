@@ -63,7 +63,7 @@ This is the PRIMARY tool for answering general questions about Berlin. Use this 
         return {
           content: [{ 
             type: "text", 
-            text: `Vector search results: ${JSON.stringify(response.data, null, 2)}` 
+            text: JSON.stringify(response.data, null, 2)
           }]
         };
       } catch (error) {
