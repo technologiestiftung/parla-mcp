@@ -26,6 +26,47 @@ This is the PRIMARY tool for answering general questions about Berlin. Use this 
         summary_limit: z.number().optional().describe("Maximum summaries to return (default 5)"),
         document_limit: z.number().optional().describe("Maximum documents to return (default 3)")
       }).shape,
+      outputSchema: z.object({
+        documentMatches: z.array(z.object({
+          registered_document: z.object({
+            source_url: z.string(),
+            source_type: z.string(),
+            registered_at: z.string(),
+            id: z.number(),
+            metadata: z.record(z.string(), z.array(z.string())),
+          }),
+          processed_document: z.object({
+            file_checksum: z.string(),
+            file_size: z.number(),
+            num_pages: z.number(),
+            id: z.number(),
+            processing_started_at: z.string(),
+            processing_finished_at: z.string(),
+            processing_error: z.string(),
+            registered_document_id: z.number(),
+          }),
+          processed_document_summary_match: z.object({
+            processed_document_summary: z.object({
+              id: z.number(),
+              summary: z.string(),
+              tags: z.array(z.string()),
+              processed_document_id: z.number(),
+            }),
+            similarity: z.number(),
+          }),
+          processed_document_chunk_matches: z.array(z.object({
+            processed_document_chunk: z.object({
+              id: z.number(),
+              content: z.string(),
+              page: z.number(),
+              processed_document_id: z.number(),
+            }),
+            similarity: z.number(),
+          })),
+          similarity: z.number(),
+        })),
+        userRequestId: z.string(),
+      }).shape,
     },
     async (params: any) => {
       try {
@@ -61,17 +102,18 @@ This is the PRIMARY tool for answering general questions about Berlin. Use this 
         const response = await apiClient.post("/vector-search", requestBody);
         
         return {
-          content: [{ 
-            type: "text", 
+          content: [{
+            type: "text",
             text: JSON.stringify(response.data, null, 2)
-          }]
+          }],
+          structuredContent: response.data,
         };
       } catch (error) {
         if (error && typeof error === 'object' && 'response' in error) {
           return {
-            content: [{ 
-              type: "text", 
-              text: `Vector search failed: ${formatAxiosError(error as any)}` 
+            content: [{
+              type: "text",
+              text: `Vector search failed: ${formatAxiosError(error as any)}`
             }]
           };
         }
