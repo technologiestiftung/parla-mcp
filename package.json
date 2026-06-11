@@ -15,15 +15,15 @@
   "devDependencies": {
     "@technologiestiftung/eslint-config": "0.4.1",
     "@technologiestiftung/prettier-config": "1.0.0",
-    "@types/node": "25.0.9",
-    "typescript": "5.9.3"
+    "@types/node": "25.9.3",
+    "typescript": "6.0.3"
   },
   "dependencies": {
-    "@hono/node-server": "1.14.3",
-    "@modelcontextprotocol/sdk": "1.25.2",
-    "axios": "1.13.2",
-    "hono": "4.11.4",
-    "mcp-handler": "1.0.7",
-    "zod": "4.3.5"
+    "@hono/node-server": "2.0.4",
+    "@modelcontextprotocol/sdk": "1.26.0",
+    "axios": "1.17.0",
+    "hono": "4.12.25",
+    "mcp-handler": "1.1.0",
+    "zod": "4.4.3"
   }
 }
