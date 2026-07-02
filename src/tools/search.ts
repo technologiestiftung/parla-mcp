@@ -96,7 +96,8 @@ This is the PRIMARY tool for answering general questions about Berlin. Use this 
           num_probes_summaries,
           chunk_limit,
           summary_limit,
-          document_limit
+          document_limit,
+          anonymous: true
         };
         
         const response = await apiClient.post("/vector-search", requestBody);
