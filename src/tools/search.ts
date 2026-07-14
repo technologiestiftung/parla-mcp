@@ -65,7 +65,7 @@ This is the PRIMARY tool for answering general questions about Berlin. Use this 
           })),
           similarity: z.number(),
         })),
-        userRequestId: z.string(),
+        userRequestId: z.string().optional(),
       }).shape,
     },
     async (params: any) => {
